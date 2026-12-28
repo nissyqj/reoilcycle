@@ -1,19 +1,20 @@
 package com.reoilcycle.controller;
 
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-
 import com.reoilcycle.model.Admin;
 import com.reoilcycle.model.OilSubmissionDao;
 import com.reoilcycle.model.OilVerificationDao;
 import com.reoilcycle.model.StandardRewardCalculator;
+import com.reoilcycle.model.StatsDao;
 import com.reoilcycle.model.User;
 import com.reoilcycle.model.UserDao;
 import com.reoilcycle.view.DashboardView;
+import com.reoilcycle.view.HomePanel;
 import com.reoilcycle.view.LoginView;
 import com.reoilcycle.view.MySubmissionsPanel;
 import com.reoilcycle.view.SellOilPanel;
 import com.reoilcycle.view.VerifyOilPanel;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 public class DashboardController {
     private final DashboardView view;
@@ -35,7 +36,9 @@ public class DashboardController {
     }
 
     private void addCustomerPages() {
-        view.addPage("Home", comingSoon("Home"));
+        HomePanel homePanel = new HomePanel();
+        new HomeController(homePanel, () -> new StatsDao().getCustomerStats(user.getId()));
+        view.addPage("Home", homePanel);
 
         SellOilPanel sellOilPanel = new SellOilPanel();
         new SellOilController(sellOilPanel, new OilSubmissionDao(), user);
@@ -44,16 +47,22 @@ public class DashboardController {
         MySubmissionsPanel submissionsPanel = new MySubmissionsPanel();
         new MySubmissionsController(submissionsPanel, new OilSubmissionDao(), user);
         view.addPage("My Submissions", submissionsPanel);
+
         view.addPage("My Wallet", comingSoon("My Wallet"));
         view.addPage("Withdrawal History", comingSoon("Withdrawal History"));
     }
 
     private void addAdminPages() {
-        view.addPage("Home", comingSoon("Home"));
+        HomePanel homePanel = new HomePanel();
+        new HomeController(homePanel, () -> new StatsDao().getAdminStats());
+        view.addPage("Home", homePanel);
+
         view.addPage("Manage Customers", comingSoon("Manage Customers"));
+
         VerifyOilPanel verifyPanel = new VerifyOilPanel();
         new VerifyOilController(verifyPanel, new OilVerificationDao(), new StandardRewardCalculator());
         view.addPage("Verify Oil", verifyPanel);
+
         view.addPage("Reward Points", comingSoon("Reward Points"));
         view.addPage("Manage Withdrawals", comingSoon("Manage Withdrawals"));
         view.addPage("Recycling Report", comingSoon("Recycling Report"));
