@@ -5,12 +5,15 @@ import javax.swing.JPanel;
 
 import com.reoilcycle.model.Admin;
 import com.reoilcycle.model.OilSubmissionDao;
+import com.reoilcycle.model.OilVerificationDao;
+import com.reoilcycle.model.StandardRewardCalculator;
 import com.reoilcycle.model.User;
 import com.reoilcycle.model.UserDao;
 import com.reoilcycle.view.DashboardView;
 import com.reoilcycle.view.LoginView;
 import com.reoilcycle.view.MySubmissionsPanel;
 import com.reoilcycle.view.SellOilPanel;
+import com.reoilcycle.view.VerifyOilPanel;
 
 public class DashboardController {
     private final DashboardView view;
@@ -48,7 +51,9 @@ public class DashboardController {
     private void addAdminPages() {
         view.addPage("Home", comingSoon("Home"));
         view.addPage("Manage Customers", comingSoon("Manage Customers"));
-        view.addPage("Verify Oil", comingSoon("Verify Oil"));
+        VerifyOilPanel verifyPanel = new VerifyOilPanel();
+        new VerifyOilController(verifyPanel, new OilVerificationDao(), new StandardRewardCalculator());
+        view.addPage("Verify Oil", verifyPanel);
         view.addPage("Reward Points", comingSoon("Reward Points"));
         view.addPage("Manage Withdrawals", comingSoon("Manage Withdrawals"));
         view.addPage("Recycling Report", comingSoon("Recycling Report"));
