@@ -1,14 +1,16 @@
 package com.reoilcycle.controller;
 
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
 import com.reoilcycle.model.Admin;
 import com.reoilcycle.model.OilSubmissionDao;
 import com.reoilcycle.model.User;
 import com.reoilcycle.model.UserDao;
 import com.reoilcycle.view.DashboardView;
 import com.reoilcycle.view.LoginView;
+import com.reoilcycle.view.MySubmissionsPanel;
 import com.reoilcycle.view.SellOilPanel;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
 
 public class DashboardController {
     private final DashboardView view;
@@ -36,7 +38,9 @@ public class DashboardController {
         new SellOilController(sellOilPanel, new OilSubmissionDao(), user);
         view.addPage("Sell Oil", sellOilPanel);
 
-        view.addPage("My Submissions", comingSoon("My Submissions"));
+        MySubmissionsPanel submissionsPanel = new MySubmissionsPanel();
+        new MySubmissionsController(submissionsPanel, new OilSubmissionDao(), user);
+        view.addPage("My Submissions", submissionsPanel);
         view.addPage("My Wallet", comingSoon("My Wallet"));
         view.addPage("Withdrawal History", comingSoon("Withdrawal History"));
     }
