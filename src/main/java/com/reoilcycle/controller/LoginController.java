@@ -2,7 +2,6 @@ package com.reoilcycle.controller;
 
 import com.reoilcycle.model.User;
 import com.reoilcycle.model.UserDao;
-import com.reoilcycle.view.DashboardView;
 import com.reoilcycle.view.LoginView;
 import java.sql.SQLException;
 
@@ -31,7 +30,7 @@ public class LoginController {
                 view.showError("Invalid username or password.");
                 return;
             }
-            new DashboardView(user).setVisible(true);
+            new DashboardController(user).show();
             view.dispose();
         } catch (SQLException e) {
             view.showError("Cannot connect to the database. Please check that MySQL is running.");

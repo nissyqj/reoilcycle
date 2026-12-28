@@ -1,0 +1,57 @@
+package com.reoilcycle.controller;
+
+import com.reoilcycle.model.Admin;
+import com.reoilcycle.model.User;
+import com.reoilcycle.model.UserDao;
+import com.reoilcycle.view.DashboardView;
+import com.reoilcycle.view.LoginView;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+public class DashboardController {
+    private final DashboardView view;
+
+    public DashboardController(User user) {
+        view = new DashboardView(user);
+        if (user instanceof Admin) {
+            addAdminPages();
+        } else {
+            addCustomerPages();
+        }
+        view.addLogoutListener(e -> logout());
+    }
+
+    public void show() {
+        view.setVisible(true);
+    }
+
+    private void addCustomerPages() {
+        view.addPage("Home", comingSoon("Home"));
+        view.addPage("Sell Oil", comingSoon("Sell Oil"));
+        view.addPage("My Submissions", comingSoon("My Submissions"));
+        view.addPage("My Wallet", comingSoon("My Wallet"));
+        view.addPage("Withdrawal History", comingSoon("Withdrawal History"));
+    }
+
+    private void addAdminPages() {
+        view.addPage("Home", comingSoon("Home"));
+        view.addPage("Manage Customers", comingSoon("Manage Customers"));
+        view.addPage("Verify Oil", comingSoon("Verify Oil"));
+        view.addPage("Reward Points", comingSoon("Reward Points"));
+        view.addPage("Manage Withdrawals", comingSoon("Manage Withdrawals"));
+    }
+
+    // Temporary page until the real one is ready
+    private JPanel comingSoon(String name) {
+        JPanel panel = new JPanel();
+        panel.add(new JLabel(name + " - coming soon"));
+        return panel;
+    }
+
+    private void logout() {
+        view.dispose();
+        LoginView loginView = new LoginView();
+        new LoginController(loginView, new UserDao());
+        loginView.setVisible(true);
+    }
+}
