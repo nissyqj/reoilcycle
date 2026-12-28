@@ -39,6 +39,7 @@ public class DashboardController {
         view.addPage("Verify Oil", comingSoon("Verify Oil"));
         view.addPage("Reward Points", comingSoon("Reward Points"));
         view.addPage("Manage Withdrawals", comingSoon("Manage Withdrawals"));
+        view.addPage("Recycling Report", comingSoon("Recycling Report"));
     }
 
     // Temporary page until the real one is ready
