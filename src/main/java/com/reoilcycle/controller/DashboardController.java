@@ -9,10 +9,12 @@ import com.reoilcycle.model.StandardRewardCalculator;
 import com.reoilcycle.model.StatsDao;
 import com.reoilcycle.model.User;
 import com.reoilcycle.model.UserDao;
+import com.reoilcycle.model.WalletDao;
 import com.reoilcycle.view.DashboardView;
 import com.reoilcycle.view.HomePanel;
 import com.reoilcycle.view.LoginView;
 import com.reoilcycle.view.MySubmissionsPanel;
+import com.reoilcycle.view.MyWalletPanel;
 import com.reoilcycle.view.RecyclingReportPanel;
 import com.reoilcycle.view.SellOilPanel;
 import com.reoilcycle.view.VerifyOilPanel;
@@ -51,7 +53,10 @@ public class DashboardController {
         new MySubmissionsController(submissionsPanel, new OilSubmissionDao(), user);
         view.addPage("My Submissions", submissionsPanel);
 
-        view.addPage("My Wallet", comingSoon("My Wallet"));
+        MyWalletPanel walletPanel = new MyWalletPanel();
+        new MyWalletController(walletPanel, new WalletDao(), new StandardRewardCalculator(), user);
+        view.addPage("My Wallet", walletPanel);
+
         view.addPage("Withdrawal History", comingSoon("Withdrawal History"));
     }
 
