@@ -1,8 +1,10 @@
 package com.reoilcycle.controller;
 
 import com.reoilcycle.model.Admin;
+import com.reoilcycle.model.ExcelReportGenerator;
 import com.reoilcycle.model.OilSubmissionDao;
 import com.reoilcycle.model.OilVerificationDao;
+import com.reoilcycle.model.ReportDao;
 import com.reoilcycle.model.StandardRewardCalculator;
 import com.reoilcycle.model.StatsDao;
 import com.reoilcycle.model.User;
@@ -11,6 +13,7 @@ import com.reoilcycle.view.DashboardView;
 import com.reoilcycle.view.HomePanel;
 import com.reoilcycle.view.LoginView;
 import com.reoilcycle.view.MySubmissionsPanel;
+import com.reoilcycle.view.RecyclingReportPanel;
 import com.reoilcycle.view.SellOilPanel;
 import com.reoilcycle.view.VerifyOilPanel;
 import javax.swing.JLabel;
@@ -65,7 +68,10 @@ public class DashboardController {
 
         view.addPage("Reward Points", comingSoon("Reward Points"));
         view.addPage("Manage Withdrawals", comingSoon("Manage Withdrawals"));
-        view.addPage("Recycling Report", comingSoon("Recycling Report"));
+
+        RecyclingReportPanel reportPanel = new RecyclingReportPanel();
+        new RecyclingReportController(reportPanel, new ReportDao(), new ExcelReportGenerator());
+        view.addPage("Recycling Report", reportPanel);
     }
 
     // Temporary page until the real one is ready
