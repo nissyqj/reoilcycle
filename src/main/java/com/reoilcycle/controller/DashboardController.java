@@ -1,6 +1,7 @@
 package com.reoilcycle.controller;
 
 import com.reoilcycle.model.Admin;
+import com.reoilcycle.model.CustomerDao;
 import com.reoilcycle.model.ExcelReportGenerator;
 import com.reoilcycle.model.OilSubmissionDao;
 import com.reoilcycle.model.OilVerificationDao;
@@ -14,15 +15,15 @@ import com.reoilcycle.model.WithdrawalDao;
 import com.reoilcycle.view.DashboardView;
 import com.reoilcycle.view.HomePanel;
 import com.reoilcycle.view.LoginView;
+import com.reoilcycle.view.ManageCustomersPanel;
 import com.reoilcycle.view.ManageWithdrawalsPanel;
 import com.reoilcycle.view.MySubmissionsPanel;
 import com.reoilcycle.view.MyWalletPanel;
 import com.reoilcycle.view.RecyclingReportPanel;
+import com.reoilcycle.view.RewardPointsPanel;
 import com.reoilcycle.view.SellOilPanel;
 import com.reoilcycle.view.VerifyOilPanel;
 import com.reoilcycle.view.WithdrawalHistoryPanel;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
 
 public class DashboardController {
     private final DashboardView view;
@@ -70,13 +71,17 @@ public class DashboardController {
         new HomeController(homePanel, () -> new StatsDao().getAdminStats());
         view.addPage("Home", homePanel);
 
-        view.addPage("Manage Customers", comingSoon("Manage Customers"));
+        ManageCustomersPanel customersPanel = new ManageCustomersPanel();
+        new ManageCustomersController(customersPanel, new CustomerDao());
+        view.addPage("Manage Customers", customersPanel);
 
         VerifyOilPanel verifyPanel = new VerifyOilPanel();
         new VerifyOilController(verifyPanel, new OilVerificationDao(), new StandardRewardCalculator());
         view.addPage("Verify Oil", verifyPanel);
 
-        view.addPage("Reward Points", comingSoon("Reward Points"));
+        RewardPointsPanel pointsPanel = new RewardPointsPanel();
+        new RewardPointsController(pointsPanel, new CustomerDao());
+        view.addPage("Reward Points", pointsPanel);
 
         ManageWithdrawalsPanel withdrawalsPanel = new ManageWithdrawalsPanel();
         new ManageWithdrawalsController(withdrawalsPanel, new WithdrawalDao());
@@ -85,13 +90,6 @@ public class DashboardController {
         RecyclingReportPanel reportPanel = new RecyclingReportPanel();
         new RecyclingReportController(reportPanel, new ReportDao(), new ExcelReportGenerator());
         view.addPage("Recycling Report", reportPanel);
-    }
-
-    // Temporary page until the real one is ready
-    private JPanel comingSoon(String name) {
-        JPanel panel = new JPanel();
-        panel.add(new JLabel(name + " - coming soon"));
-        return panel;
     }
 
     private void logout() {
