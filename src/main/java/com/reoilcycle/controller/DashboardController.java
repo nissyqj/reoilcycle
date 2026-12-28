@@ -10,14 +10,17 @@ import com.reoilcycle.model.StatsDao;
 import com.reoilcycle.model.User;
 import com.reoilcycle.model.UserDao;
 import com.reoilcycle.model.WalletDao;
+import com.reoilcycle.model.WithdrawalDao;
 import com.reoilcycle.view.DashboardView;
 import com.reoilcycle.view.HomePanel;
 import com.reoilcycle.view.LoginView;
+import com.reoilcycle.view.ManageWithdrawalsPanel;
 import com.reoilcycle.view.MySubmissionsPanel;
 import com.reoilcycle.view.MyWalletPanel;
 import com.reoilcycle.view.RecyclingReportPanel;
 import com.reoilcycle.view.SellOilPanel;
 import com.reoilcycle.view.VerifyOilPanel;
+import com.reoilcycle.view.WithdrawalHistoryPanel;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -57,7 +60,9 @@ public class DashboardController {
         new MyWalletController(walletPanel, new WalletDao(), new StandardRewardCalculator(), user);
         view.addPage("My Wallet", walletPanel);
 
-        view.addPage("Withdrawal History", comingSoon("Withdrawal History"));
+        WithdrawalHistoryPanel historyPanel = new WithdrawalHistoryPanel();
+        new WithdrawalHistoryController(historyPanel, new WithdrawalDao(), user);
+        view.addPage("Withdrawal History", historyPanel);
     }
 
     private void addAdminPages() {
@@ -72,7 +77,10 @@ public class DashboardController {
         view.addPage("Verify Oil", verifyPanel);
 
         view.addPage("Reward Points", comingSoon("Reward Points"));
-        view.addPage("Manage Withdrawals", comingSoon("Manage Withdrawals"));
+
+        ManageWithdrawalsPanel withdrawalsPanel = new ManageWithdrawalsPanel();
+        new ManageWithdrawalsController(withdrawalsPanel, new WithdrawalDao());
+        view.addPage("Manage Withdrawals", withdrawalsPanel);
 
         RecyclingReportPanel reportPanel = new RecyclingReportPanel();
         new RecyclingReportController(reportPanel, new ReportDao(), new ExcelReportGenerator());
