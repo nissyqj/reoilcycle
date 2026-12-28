@@ -3,6 +3,7 @@ package com.reoilcycle.controller;
 import com.reoilcycle.model.User;
 import com.reoilcycle.model.UserDao;
 import com.reoilcycle.view.LoginView;
+import com.reoilcycle.view.RegisterView;
 import java.sql.SQLException;
 
 public class LoginController {
@@ -13,6 +14,7 @@ public class LoginController {
         this.view = view;
         this.userDao = userDao;
         view.addLoginListener(e -> login());
+        view.addRegisterListener(e -> openRegister());
     }
 
     private void login() {
@@ -35,5 +37,11 @@ public class LoginController {
         } catch (SQLException e) {
             view.showError("Cannot connect to the database. Please check that MySQL is running.");
         }
+    }
+
+    private void openRegister() {
+        RegisterView registerView = new RegisterView(view);
+        new RegisterController(registerView, userDao);
+        registerView.setVisible(true);
     }
 }

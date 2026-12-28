@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.HexFormat;
 
 public class UserDao {
@@ -21,6 +22,24 @@ public class UserDao {
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? createUser(rs) : null;
             }
+        }
+    }
+
+    // Creates a customer account. Returns false if the username is taken.
+    public boolean register(String username, String password, String fullName, String phone)
+            throws SQLException {
+        String sql = "INSERT INTO users (username, password_hash, full_name, phone, role) "
+                + "VALUES (?, ?, ?, ?, 'CUSTOMER')";
+        try (Connection con = Database.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, username);
+            ps.setString(2, hash(password));
+            ps.setString(3, fullName);
+            ps.setString(4, phone);
+            ps.executeUpdate();
+            return true;
+        } catch (SQLIntegrityConstraintViolationException e) {
+            return false;
         }
     }
 
@@ -45,13 +64,5 @@ public class UserDao {
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException("SHA-256 is not available", e);
         }
-    }
-
-    // For testing only
-    public static void main(String[] args) throws SQLException {
-        UserDao dao = new UserDao();
-        System.out.println(dao.login("admin", "admin123").getDashboardTitle());
-        System.out.println(dao.login("ali", "ali123").getDashboardTitle());
-        System.out.println(dao.login("ali", "wrong"));
     }
 }

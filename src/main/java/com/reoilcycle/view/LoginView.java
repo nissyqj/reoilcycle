@@ -20,6 +20,7 @@ public class LoginView extends JFrame {
     private final JTextField usernameField = new JTextField();
     private final JPasswordField passwordField = new JPasswordField();
     private final JButton loginButton = new JButton("Log In");
+    private final JButton registerButton = new JButton("Create New Account");
 
     public LoginView() {
         super("reOILcycle - Log In");
@@ -39,11 +40,12 @@ public class LoginView extends JFrame {
         panel.add(new JLabel("Password"));
         panel.add(passwordField);
         panel.add(loginButton);
+        panel.add(registerButton);
 
         setContentPane(panel);
         getRootPane().setDefaultButton(loginButton);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(400, 380);
+        setSize(400, 420);
         setLocationRelativeTo(null);
     }
 
@@ -57,6 +59,10 @@ public class LoginView extends JFrame {
 
     public void addLoginListener(ActionListener listener) {
         loginButton.addActionListener(listener);
+    }
+
+    public void addRegisterListener(ActionListener listener) {
+        registerButton.addActionListener(listener);
     }
 
     public void showError(String message) {
